@@ -5,6 +5,7 @@ import { pipe, switchMap, tap, catchError, of } from 'rxjs';
 import { ChatMessage, ChatbotService } from '../services/chatbot.service';
 
 export interface ChatbotState {
+  isAvailable: boolean;
   isOpen: boolean;
   isLoading: boolean;
   userInput: string;
@@ -15,6 +16,7 @@ export interface ChatbotState {
 }
 
 const initialChatbotState: ChatbotState = {
+  isAvailable: false,
   isOpen: false,
   isLoading: false,
   userInput: '',
@@ -42,6 +44,11 @@ export const ChatbotStore = signalStore(
   { providedIn: 'root' },
   withState(initialChatbotState),
   withMethods((store, chatbotService = inject(ChatbotService)) => ({
+    async checkAvailability() {
+      if (store.isAvailable()) return;
+      const available = await chatbotService.isReachable();
+      patchState(store, { isAvailable: available });
+    },
     toggleChat() {
       const nextState = !store.isOpen();
       patchState(store, {
@@ -112,6 +119,9 @@ export const ChatbotStore = signalStore(
               patchState(store, {
                 messages: [...store.messages(), errorMsg],
                 isLoading: false,
+                // The webhook is unreachable: hide the widget instead of
+                // leaving a control that cannot answer.
+                isAvailable: false,
               });
               return of(null);
             }),
