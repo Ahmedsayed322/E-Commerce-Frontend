@@ -2,7 +2,8 @@ export const environment = {
   production: true,
   apiUrl: 'https://e-commerce-backend-two-murex.vercel.app/api',
   backendBaseUrl: 'https://e-commerce-backend-two-murex.vercel.app',
-  n8nBaseUrl: 'https://clang-ammonium-unlit.ngrok-free.dev',
-  n8nWebhookUrl:
-    'https://clang-ammonium-unlit.ngrok-free.dev/webhook/328ed351-e94b-4b51-b5c5-80fed5fb378e',
+  // Support-chat webhook (n8n). Leave empty when there is no live endpoint:
+  // the chat widget stays hidden until a reachable URL is set here.
+  n8nBaseUrl: '',
+  n8nWebhookUrl: '',
 };
