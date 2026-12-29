@@ -1,10 +1,9 @@
 <!-- ========================================== -->
 <!-- OWEL SUPPORT ASSISTANT WIDGET              -->
 <!-- ========================================== -->
+<!-- The widget only renders once the support webhook is reachable -->
+@if (chatbotStore.isAvailable()) {
 <aside class="fixed bottom-6 right-6 z-50 flex flex-col items-end font-sans selection:bg-[#C96F4A] selection:text-white" aria-label="Customer Support Chat">
-
-  <!-- The widget only renders once the support webhook is reachable -->
-  @if (chatbotStore.isAvailable()) {
 
   <!-- Welcome Callout Toast (Before Chat Opened) -->
   @if (!chatbotStore.isOpen() && chatbotStore.showWelcomeCallout()) {
@@ -231,5 +230,5 @@
 
     </div>
   }
-  }
 </aside>
+}
