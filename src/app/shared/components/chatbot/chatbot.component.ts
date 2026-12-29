@@ -38,6 +38,7 @@ export class ChatbotComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.chatbotStore.checkAvailability();
     setTimeout(() => {
       this.chatbotStore.dismissCallout();
     }, 8000);
